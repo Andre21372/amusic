@@ -1,4 +1,6 @@
-# Sidra
+# AMusic
+
+AMusic is a fork of Sidra. Keep the upstream architecture, licence, and playback integration intact when changing branding. Internal IPC and asset filenames may retain historic names when changing them would break contracts.
 
 Minimal Apple Music desktop client. CastLabs Electron wraps `music.apple.com` and `classical.music.apple.com` directly, injecting a lightweight hook script to bridge MusicKit.js events to native platform media controls. `src/musicService.ts` holds the registry of both services.
 
