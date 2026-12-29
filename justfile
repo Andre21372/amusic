@@ -201,21 +201,21 @@ clean:
     rm -rf dist/
 
 # The cache directory is lowercase because src/artwork.ts builds it from app.getName().toLowerCase()
-# Clear all Sidra user data and caches
+# Clear all AMusic user data and caches
 [macos]
 clear:
-    rm -rf ~/Library/Application\ Support/Sidra
-    rm -rf ~/Library/Caches/sidra
-    rm -rf ~/Library/Logs/Sidra
-    @echo "Sidra data cleared"
+    rm -rf ~/Library/Application\ Support/AMusic
+    rm -rf ~/Library/Caches/amusic
+    rm -rf ~/Library/Logs/AMusic
+    @echo "AMusic data cleared"
 
 # The cache directory is lowercase because src/artwork.ts builds it from app.getName().toLowerCase()
-# Clear all Sidra user data and caches
+# Clear all AMusic user data and caches
 [linux]
 clear:
-    rm -rf ~/.config/Sidra
-    rm -rf ~/.cache/sidra
-    @echo "Sidra data cleared"
+    rm -rf ~/.config/AMusic
+    rm -rf ~/.cache/amusic
+    @echo "AMusic data cleared"
 
 # This recipe makes a fast local package, not a release build. Add release targets to
 # .github/workflows/builder.yml and package.json build.linux.target instead.
@@ -237,14 +237,14 @@ package: build
 # Show log file location and tail recent entries
 [linux]
 logs:
-    @echo "Log file: ~/.config/Sidra/logs/main.log"
-    @tail -50 ~/.config/Sidra/logs/main.log 2>/dev/null || echo "No log file yet. Run the app first."
+    @echo "Log file: ~/.config/AMusic/logs/main.log"
+    @tail -50 ~/.config/AMusic/logs/main.log 2>/dev/null || echo "No log file yet. Run the app first."
 
 # Show log file location and tail recent entries
 [macos]
 logs:
-    @echo "Log file: ~/Library/Logs/Sidra/main.log"
-    @tail -50 ~/Library/Logs/Sidra/main.log 2>/dev/null || echo "No log file yet. Run the app first."
+    @echo "Log file: ~/Library/Logs/AMusic/main.log"
+    @tail -50 ~/Library/Logs/AMusic/main.log 2>/dev/null || echo "No log file yet. Run the app first."
 
 # Cut a release: just release 1.2.3
 release VERSION:
