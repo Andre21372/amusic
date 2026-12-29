@@ -29,4 +29,20 @@ describe('About page display name', () => {
     expect(elements.get('icon')?.alt).toBe(name);
     expect(html).not.toMatch(/innerHTML|insertAdjacentHTML/);
   });
+  it('credits the AMusic author separately from the original author', () => {
+    const elements = new Map([...html.matchAll(/id="([^"]+)"/g)].map(match => [
+      match[1], { textContent: '', alt: '', addEventListener: vi.fn() },
+    ]));
+    const document = {
+      title: '',
+      documentElement: { lang: '', dir: '' },
+      getElementById: (id: string) => elements.get(id),
+      querySelector: () => elements.get('close-btn'),
+    };
+    const search = new URLSearchParams({ author: 'André Scheermeijer', year: '2026', license: 'BlueOak-1.0.0' }).toString();
+    vm.runInNewContext(script, { document, window: { location: { search } }, URLSearchParams });
+    expect(elements.get('copyright')?.textContent).toBe('© 2026 André Scheermeijer (AMusic)');
+    expect(elements.get('attribution')?.textContent).toContain('Martin Wimpress');
+    expect(elements.get('license')?.textContent).toContain('BlueOak-1.0.0');
+  });
 });

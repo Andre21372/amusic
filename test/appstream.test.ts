@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ const sourcePackage = JSON.parse(readFileSync("package.json", "utf8")) as typeof
 const directories: string[] = [];
 
 function fixture() {
-  const directory = mkdtempSync(path.join(tmpdir(), "sidra-appstream-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "amusic-appstream-"));
   directories.push(directory);
   writeFileSync(path.join(directory, "package.json"), JSON.stringify(sourcePackage));
   return directory;
@@ -86,7 +86,7 @@ describe("AppStream metadata", () => {
     const xml = readFileSync(generateAppStream(directory), "utf8");
     expect(xml).toContain(`version="${sourcePackage.version}" date="2026-10-20" type="stable"`);
     expect(xml).toContain(`/releases/tag/${sourcePackage.version}</url>`);
-    expect(xml).toContain(`/raw/${sourcePackage.version}/assets/sidra-screenshot.png`);
+    expect(xml).not.toContain("<screenshots>");
     expect(xml).toContain("<name>Example Developer</name>");
     expect(xml).not.toContain("developer@example.com");
   });
@@ -94,11 +94,23 @@ describe("AppStream metadata", () => {
   it("marks an untagged version as development without a release URL", () => {
     const directory = fixture();
     initialiseGit(directory);
-    const revision = git(directory, ["rev-parse", "HEAD"]);
     const xml = readFileSync(generateAppStream(directory), "utf8");
     expect(xml).toContain(`version="${sourcePackage.version}" date="2026-10-18" type="development"`);
     expect(xml).not.toContain("/releases/tag/");
-    expect(xml).toContain(`/raw/${revision}/assets/sidra-screenshot.png`);
+    expect(xml).not.toContain("<screenshots>");
+  });
+
+  it("advertises an AMusic screenshot only when provided", () => {
+    const directory = fixture();
+    mkdirSync(path.join(directory, "assets"));
+    writeFileSync(path.join(directory, "assets", "amusic-screenshot.png"), "fixture");
+    initialiseGit(directory);
+    git(directory, ["add", "assets/amusic-screenshot.png"]);
+    git(directory, ["-c", "commit.gpgsign=false", "commit", "-m", "Add AMusic screenshot"]);
+    const revision = git(directory, ["rev-parse", "HEAD"]);
+    const xml = readFileSync(generateAppStream(directory), "utf8");
+    expect(xml).toContain(`/raw/${revision}/assets/amusic-screenshot.png`);
+    expect(xml).not.toContain("sidra-screenshot.png");
   });
 
   it("omits release history when a source archive has no Git metadata", () => {
