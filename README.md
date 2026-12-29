@@ -1,23 +1,45 @@
 # AMusic
 
-AMusic is an independent, open-source desktop client for Apple Music, derived from [Sidra](https://github.com/wimpysworld/sidra) by Martin Wimpress and its contributors. The initial development focus is Linux, including Zorin OS. AMusic is not an official Apple application.
+**An unofficial Apple Music desktop client for Linux and Windows.**
 
-## Development status
+AMusic is an independent, open-source desktop application that brings Apple Music to the desktop using Apple's existing web player. It focuses on reliable playback, native desktop integration and a clean, familiar experience, with a distinct AMusic name, icon and startup screen. AMusic is not affiliated with or endorsed by Apple.
 
-AMusic is under development. The starting point is Sidra 1.3.5. No AMusic installation packages have been released yet.
+## Features
 
-## Goals
+- Apple Music and Apple Music Classical in a dedicated desktop window.
+- Native Apple Music styling by default, with eight additional colour themes and support for custom themes.
+- Playback controls, media keys, desktop notifications and system tray integration.
+- Linux MPRIS integration, using the AMusic identity: `org.mpris.MediaPlayer2.amusic`.
+- Optional Discord Rich Presence and Last.fm scrobbling.
+- Localised interface, configurable start page, zoom and navigation controls.
+- Separate AMusic application identity and configuration.
 
-- A distinct AMusic name, application icon and startup screen.
-- Separate application identity and user configuration from Sidra.
-- Reliable desktop media controls, notifications and Linux integration.
-- Retain the existing CastLabs Electron and Apple Music playback architecture.
-- Test changes before replacing any existing installation.
+## Platforms and development status
 
-## Releases and source
+AMusic 1.3.5 is currently being tested. The Linux AMD64 DEB test package has been successfully installed on Zorin OS, including Apple Music sign-in and initial operation. Linux ARM64 and Windows builds have also completed; their runtime behaviour has not yet been validated.
 
-AMusic releases will be available from [this repository](https://github.com/Andre21372/amusic/releases) after validation. The upstream [Sidra documentation](https://github.com/wimpysworld/sidra/wiki) describes the inherited architecture and features.
+Linux playback does not currently support lossless Apple Music streaming. An Apple Music subscription is required for full streaming access.
+
+The AMusic implementation is on the [development branch](https://github.com/Andre21372/amusic/tree/feature/amusic-branding). The main branch still contains the original codebase pending integration.
+
+## Download and installation
+
+Official AMusic releases will be available from [GitHub Releases](https://github.com/Andre21372/amusic/releases) after validation. Until then, test packages are available through the relevant [GitHub Actions builds](https://github.com/Andre21372/amusic/actions), subject to artifact retention and access.
+
+For Debian and Ubuntu-based distributions, including Zorin OS, download the appropriate AMusic DEB package and install it from the download directory:
+
+```bash
+sudo apt install ./AMusic-1.3.5-linux-amd64.deb
+```
+
+Then launch AMusic from the applications menu under Sound & Video, or run `amusic` in a terminal. The filename above is for the AMD64 test build.
+
+## Feedback and documentation
+
+Use [GitHub Issues](https://github.com/Andre21372/amusic/issues) if issue reporting is enabled, or the repository's available collaboration features, to report AMusic problems. The original project's [documentation](https://github.com/wimpysworld/sidra/wiki) is a useful reference for inherited functionality; some names and paths differ in AMusic.
 
 ## License and attribution
 
-Licensed under the [Blue Oak Model License 1.0.0](LICENSE). Original Sidra copyright, source history and contributor attribution are retained.
+AMusic is derived from [Sidra](https://github.com/wimpysworld/sidra), created by Martin Wimpress and contributors. The original source history, copyright and contributor attribution are retained.
+
+Licensed under the [Blue Oak Model License 1.0.0](LICENSE).
