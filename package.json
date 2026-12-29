@@ -2,7 +2,7 @@
   "name": "amusic",
   "productName": "AMusic",
   "version": "1.3.5",
-  "description": "AMusic — an independent Apple Music desktop client based on Sidra",
+  "description": "An unofficial Apple Music desktop client for Linux and Windows.",
   "main": "dist/main.js",
   "scripts": {
     "prebuild": "node scripts/inject-lastfm-credentials.cjs",
@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "author": "Martin Wimpress <code@wimpress.io>",
+  "author": "André Scheermeijer <88334596+Andre21372@users.noreply.github.com>",
   "homepage": "https://github.com/Andre21372/amusic",
   "license": "BlueOak-1.0.0",
   "type": "commonjs",
@@ -41,7 +41,7 @@
   },
   "build": {
     "appId": "io.github.andre21372.amusic",
-    "copyright": "Copyright (c) Martin Wimpress",
+    "copyright": "Copyright © 2026 André Scheermeijer (AMusic); original Sidra copyright Martin Wimpress and contributors",
     "publish": {
       "provider": "github",
       "owner": "Andre21372",
@@ -139,11 +139,11 @@
       "artifactName": "${productName}-${os}-${arch}.${ext}"
     },
     "deb": {
-      "maintainer": "Martin Wimpress <code@wimpress.io>",
+      "maintainer": "André Scheermeijer <88334596+Andre21372@users.noreply.github.com>",
       "priority": "optional"
     },
     "rpm": {
-      "vendor": "Martin Wimpress",
+      "vendor": "André Scheermeijer",
       "fpm": [
         "--rpm-rpmbuild-define",
         "_build_id_links none"
@@ -219,7 +219,7 @@
       "core24": {
         "confinement": "strict",
         "grade": "stable",
-        "summary": "An elegant Apple Music desktop client",
+        "summary": "An unofficial Apple Music desktop client",
         "plugs": [
           "default",
           "browser-support",
