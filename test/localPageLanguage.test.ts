@@ -25,8 +25,26 @@ describe.each(['about', 'splash'])('%s page language', page => {
     vm.runInNewContext(script, { document, window: { location: { search } }, URLSearchParams });
     expect(document.documentElement).toEqual({ lang: lang || 'en', dir });
     if (page === 'splash') {
-      expect(document.title).toBe('Chargement...');
+      expect(document.title).toBe('AMusic — Chargement...');
       expect(element.textContent).toBe('Chargement...');
     }
+  });
+});
+
+describe('AMusic splash loading message', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../assets/splash.html'), 'utf8');
+  const script = extractInlineScript(html);
+  it.each([
+    ['?lang=nl&text=Muziek+laden', 'nl', 'Muziek laden'],
+    ['?lang=fa', 'fa', 'Loading music…'],
+    ['', 'en', 'Loading music…'],
+  ])('uses the supplied translation or English fallback for %s', (search, lang, text) => {
+    const element = { textContent: '' };
+    const document = { title: '', documentElement: { lang: '', dir: '' }, querySelector: () => element };
+    vm.runInNewContext(script, { document, window: { location: { search } }, URLSearchParams });
+    expect(document.documentElement.lang).toBe(lang);
+    expect(document.documentElement.dir).toBe(lang === 'fa' ? 'rtl' : 'ltr');
+    expect(document.title).toBe(`AMusic — ${text}`);
+    expect(element.textContent).toBe(text);
   });
 });
