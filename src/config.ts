@@ -227,9 +227,9 @@ export function setPendingScrobbles(entries: PendingScrobble[]): void {
   configLog.info('lastfm.pendingScrobbles set, queued:', entries.length);
 }
 
-/** Read `theme`, defaulting to `'apple-music'` when absent. */
+/** Read `theme`, defaulting to `'amusic-default'` when absent. */
 export function getTheme(): ThemeName {
-  return getConfigValue('theme', 'apple-music');
+  return getConfigValue('theme', 'amusic-default');
 }
 
 /** Persist `theme` without applying the setting to running components. */

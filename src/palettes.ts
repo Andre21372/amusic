@@ -25,8 +25,9 @@ interface BundledTheme extends ThemeDefinition {
   name: BundledThemeName;
 }
 
-/** Names of the themes Sidra ships, as stored in config and shown in the tray. */
+/** Names of the themes AMusic ships, as stored in config and shown in the tray. */
 export type BundledThemeName =
+  | 'amusic-default'
   | 'catppuccin'
   | 'dracula'
   | 'everforest'
@@ -58,6 +59,38 @@ const draculaDark: SchemeColours = {
 
 /** Every bundled theme, in the order the tray Style submenu lists them. */
 export const BUNDLED_THEMES: readonly BundledTheme[] = [
+  {
+    name: 'amusic-default',
+    label: 'AMusic Default',
+    dark: {
+      base: '#1e1e20',
+      mantle: '#28282b',
+      crust: '#18181a',
+      surface0: '#303034',
+      surface1: '#414146',
+      surface2: '#56565c',
+      overlay: '#a0a0a6',
+      text: '#f5f5f7',
+      subtext1: '#d2d2d7',
+      subtext0: '#b6b6bd',
+      accent: '#fa596e',
+      accentHover: '#ff7889',
+    },
+    light: {
+      base: '#fdfdfe',
+      mantle: '#f3f3f5',
+      crust: '#e9e9ed',
+      surface0: '#e5e5e9',
+      surface1: '#d6d6dc',
+      surface2: '#bdbdc5',
+      overlay: '#64646d',
+      text: '#202024',
+      subtext1: '#424249',
+      subtext0: '#54545d',
+      accent: '#d82c50',
+      accentHover: '#b61e40',
+    },
+  },
   {
     name: 'catppuccin',
     label: 'Catppuccin',
