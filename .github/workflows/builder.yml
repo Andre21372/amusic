@@ -251,6 +251,16 @@ jobs:
         env:
           EVS_ACCOUNT_NAME: ${{ startsWith(github.ref, 'refs/tags/') && secrets.EVS_ACCOUNT_NAME || '' }}
           EVS_PASSWD: ${{ startsWith(github.ref, 'refs/tags/') && secrets.EVS_PASSWD || '' }}
+      # Keep the Zorin test installer available independently of other formats.
+      # Never upload this separate test artifact for a public tag release.
+      - name: Upload Zorin test installer
+        if: matrix.os == 'linux' && matrix.arch == 'amd64' && !startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@v7
+        with:
+          name: amusic-zorin-deb-test
+          path: release/*.deb
+          if-no-files-found: error
+          retention-days: 7
       - name: Validate Flatpak AppStream metadata
         if: matrix.os == 'linux'
         run: appstreamcli validate --no-net release/metainfo/*.metainfo.xml
@@ -282,7 +292,7 @@ jobs:
       - name: Upload artefacts
         uses: actions/upload-artifact@v7
         with:
-          name: sidra-${{ matrix.os }}-${{ matrix.arch }}
+          name: amusic-${{ matrix.os }}-${{ matrix.arch }}
           path: ${{ env.RELEASE_ARTEFACTS }}
           retention-days: 7
 
@@ -332,7 +342,7 @@ jobs:
       - name: Download Linux artefacts
         uses: actions/download-artifact@v8
         with:
-          pattern: sidra-linux-*
+          pattern: amusic-linux-*
           path: release/
           merge-multiple: true
       - name: Install snapcraft
@@ -360,7 +370,7 @@ jobs:
             snapcraft release "$SNAP_NAME" "$revision" "$SNAP_CHANNEL"
           done
         env:
-          SNAP_NAME: sidra
+          SNAP_NAME: amusic
           SNAP_CHANNEL: stable
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
       - name: Show Snap Store revisions
@@ -370,7 +380,7 @@ jobs:
             snapcraft revisions "$SNAP_NAME" --arch "$arch"
           done
         env:
-          SNAP_NAME: sidra
+          SNAP_NAME: amusic
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
 
   nix-hash:
