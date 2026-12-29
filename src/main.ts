@@ -144,7 +144,7 @@ app.on("child-process-gone", (_event, details) => {
 // --- App identity: must be set before app.whenReady() on Windows, or neither
 // desktop notifications nor the GSMTC media identity attach to Sidra ---
 if (process.platform === "win32") {
-  app.setAppUserModelId("com.wimpysworld.sidra");
+  app.setAppUserModelId("io.github.andre21372.amusic");
 }
 
 // --- Platform switches: must run before app.whenReady() ---
@@ -1003,8 +1003,8 @@ if (gotLock) {
       mainLog.error("startup failed:", err);
       const detail = errorMessage(err);
       dialog.showErrorBox(
-        "Sidra failed to start",
-        `Sidra could not finish starting.\n\n${detail}\n\nSee the Sidra log for details, then start Sidra again.`,
+        "AMusic failed to start",
+        `AMusic could not finish starting.\n\n${detail}\n\nSee the AMusic log for details, then start AMusic again.`,
       );
       app.quit();
     });
