@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'">
 <meta name="color-scheme" content="light dark">
-<title>AMusic — Muziek laden…</title>
+<title>AMusic — Loading music…</title>
 <style>
 :root {
   color-scheme: light dark;
@@ -54,14 +54,13 @@ h1 { margin: 0 0 26px; font-size: 24px; font-weight: 650; letter-spacing: -.7px;
 </div>
 <h1>AMusic</h1>
 <div class="spinner" aria-hidden="true"></div>
-<p class="loading-text" role="status">Muziek laden…</p>
+<p class="loading-text" role="status">Loading music…</p>
 </main>
 <script>
 (() => {
-  const params = new URLSearchParams(location.search);
-  const lang = params.get("lang") || "nl";
-  const supplied = params.get("text");
-  const text = /^nl(?:[-_]|$)/i.test(lang) ? "Muziek laden…" : (supplied || "Loading music…");
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get("lang") || "en";
+  const text = params.get("text") || "Loading music…";
   document.documentElement.lang = lang;
   document.documentElement.dir = /^(ar|he|fa|ur)(?:[-_]|$)/i.test(lang) ? "rtl" : "ltr";
   document.title = "AMusic — " + text;
