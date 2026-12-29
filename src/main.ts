@@ -438,7 +438,7 @@ function initPlayerIPC(): Player {
 async function initSession(): Promise<Electron.Session> {
   // Clear stale service worker and cache data while Widevine initialises.
   // Both operations are independent, and navigation has not started.
-  const ses = session.fromPartition("persist:sidra");
+  const ses = session.fromPartition("persist:amusic");
   await Promise.all([
     components.whenReady(),
     ses.clearData({
@@ -512,7 +512,7 @@ function createMainWindow(ses: Electron.Session): {
   winReady: Promise<void>;
 } {
   const win = new BrowserWindow({
-    name: "sidra-main",
+    name: "amusic-main",
     title: app.getName(),
     width: MAIN_WINDOW_WIDTH_PX,
     height: MAIN_WINDOW_HEIGHT_PX,
@@ -521,7 +521,7 @@ function createMainWindow(ses: Electron.Session): {
     autoHideMenuBar: true,
     backgroundColor: "#000000",
     webPreferences: {
-      partition: "persist:sidra",
+      partition: "persist:amusic",
       preload: path.join(__dirname, "preload.js"),
       nodeIntegration: false,
       contextIsolation: true,
@@ -586,7 +586,7 @@ function setupSplashTransition(
 }
 
 function setupSessionHeaders(ses: Electron.Session): void {
-  // Set UA on the persist:sidra session used by the window
+  // Set UA on the persist:amusic session used by the window
   ses.setUserAgent(UA);
 
   // Strip Electron and app name tokens from outgoing request headers
