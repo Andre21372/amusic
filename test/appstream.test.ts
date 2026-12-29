@@ -50,7 +50,7 @@ describe("AppStream metadata", () => {
     pkg.productName = 'Music & <Friends> "Edition"';
     pkg.license = "MIT";
     pkg.homepage = "https://example.com/?one=1&two=2";
-    pkg.build.publish = { provider: "github", owner: "example", repo: "music" };
+    pkg.build.publish = { provider: "github", owner: "Example", repo: "music" };
     pkg.build.snapcraft.core24.summary = "Music & more";
     writeFileSync(path.join(directory, "package.json"), JSON.stringify(pkg));
 
@@ -64,8 +64,15 @@ describe("AppStream metadata", () => {
     expect(xml).toContain("<summary>Music &amp; more</summary>");
     expect(xml).toContain("<project_license>MIT</project_license>");
     expect(xml).toContain("https://example.com/?one=1&amp;two=2</url>");
-    expect(xml).toContain("https://github.com/example/music/issues</url>");
+    expect(xml).toContain("https://github.com/Example/music/issues</url>");
     expect(xml).not.toMatch(/Discord|controller/);
+  });
+
+  it("normalises the AMusic publisher ID while preserving the repository URL", () => {
+    const directory = fixture();
+    const xml = readFileSync(generateAppStream(directory), "utf8");
+    expect(xml).toContain('<developer id="io.github.andre21372">');
+    expect(xml).toContain("https://github.com/Andre21372/amusic/issues");
   });
 
   it("uses the annotated release tag date, not the source commit date", () => {
