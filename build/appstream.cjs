@@ -44,9 +44,9 @@ exports.generateAppStream = function generateAppStream(projectDir) {
  <summary>${escapeXml(snapcraft[snapcraft.base].summary)}</summary>
  <metadata_license>CC0-1.0</metadata_license>
  <project_license>${escapeXml(pkg.license)}</project_license>
- <developer id="${escapeXml(`io.github.${publish.owner}`)}"><name>${escapeXml(author)}</name></developer>
+ <developer id="${escapeXml(`io.github.${publish.owner.toLowerCase()}`)}"><name>${escapeXml(author)}</name></developer>
  <description>
-  <p>Listen to Apple Music and Apple Music Classical from your desktop.</p>
+  <p>Listen to Apple Music and Apple Music Classical from your desktop, with native media controls, playback notifications and support for desktop integration.</p>
   <p>An Apple Music subscription is required for playback.</p>
  </description>
  <launchable type="desktop-id">${escapeXml(appId)}.desktop</launchable>
