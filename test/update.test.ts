@@ -28,13 +28,13 @@ describe('update display name', () => {
     resetNotifyFake('record');
     vi.mocked(net.fetch).mockResolvedValue(new Response(JSON.stringify({
       tag_name: 'v1.2.3',
-      html_url: 'https://github.com/wimpysworld/sidra/releases/tag/1.2.3',
+      html_url: 'https://github.com/Andre21372/amusic/releases/tag/1.2.3',
     })));
 
     await checkForUpdates(new Tray('icon'), vi.fn());
 
     expect(net.fetch).toHaveBeenCalledWith(
-      'https://api.github.com/repos/wimpysworld/sidra/releases/latest',
+      'https://api.github.com/repos/Andre21372/amusic/releases/latest',
       expect.objectContaining({ headers: {
         'User-Agent': 'Test Player/0.3.0',
         'Accept': 'application/vnd.github.v3+json',
@@ -48,7 +48,7 @@ describe('update display name', () => {
   });
 });
 
-const RELEASE_URL = 'https://github.com/wimpysworld/sidra/releases/tag/1.2.3';
+const RELEASE_URL = 'https://github.com/Andre21372/amusic/releases/tag/1.2.3';
 
 describe('updatePageUrl', () => {
   const resourcesPath = Object.getOwnPropertyDescriptor(process, 'resourcesPath');
@@ -82,21 +82,21 @@ describe('updatePageUrl', () => {
     setPlatform('linux');
     vi.stubEnv('SNAP', '/snap/sidra/current');
     vi.stubEnv('FLATPAK_ID', 'com.wimpysworld.Sidra');
-    expect(updatePageUrl(RELEASE_URL)).toBe('https://snapcraft.io/sidra');
+    expect(updatePageUrl(RELEASE_URL)).toBe('https://github.com/Andre21372/amusic/releases');
   });
 
   it('links a Flatpak install to the Flatpak repository', () => {
     setPlatform('linux');
     vi.stubEnv('FLATPAK_ID', 'com.wimpysworld.Sidra');
     const read = packageType('deb');
-    expect(updatePageUrl(RELEASE_URL)).toBe('https://flatpak.wimpys.world/#sidra');
+    expect(updatePageUrl(RELEASE_URL)).toBe('https://github.com/Andre21372/amusic/releases');
     expect(read).not.toHaveBeenCalled();
   });
 
   it.each([
-    ['deb\n', 'https://apt.wimpys.world/#sidra'],
-    ['rpm', 'https://rpm.wimpys.world/#sidra'],
-    ['pacman\n', 'https://pkg.wimpys.world/#sidra'],
+    ['deb\n', 'https://github.com/Andre21372/amusic/releases'],
+    ['rpm', 'https://github.com/Andre21372/amusic/releases'],
+    ['pacman\n', 'https://github.com/Andre21372/amusic/releases'],
   ])('links package-type %j to its repository', (contents, expected) => {
     setPlatform('linux');
     const read = packageType(contents);
@@ -124,7 +124,7 @@ describe('updatePageUrl', () => {
       value: '/nix/store/abc123-sidra-1.2.3/opt/Sidra/resources', configurable: true,
     });
     const read = packageType('deb');
-    expect(updatePageUrl(RELEASE_URL)).toBe('https://nix.wimpys.world/#sidra');
+    expect(updatePageUrl(RELEASE_URL)).toBe('https://github.com/Andre21372/amusic/releases');
     expect(read).not.toHaveBeenCalled();
   });
 
@@ -145,13 +145,13 @@ describe('updatePageUrl', () => {
 
   it('links macOS to the Homebrew tap', () => {
     setPlatform('darwin');
-    expect(updatePageUrl(RELEASE_URL)).toBe('https://brew.wimpys.world/#sidra');
+    expect(updatePageUrl(RELEASE_URL)).toBe('https://github.com/Andre21372/amusic/releases');
   });
 
   it('links the portable Windows build to the Scoop bucket', () => {
     setPlatform('win32');
     vi.spyOn(fs, 'existsSync').mockReturnValue(false);
-    expect(updatePageUrl(RELEASE_URL)).toBe('https://scoop.wimpys.world/#sidra');
+    expect(updatePageUrl(RELEASE_URL)).toBe('https://github.com/Andre21372/amusic/releases');
   });
 
   it('links an NSIS install with auto-update off to the release page', () => {
@@ -179,9 +179,9 @@ describe('updatePageUrl', () => {
 
     await checkForUpdates(new Tray('icon'), vi.fn());
 
-    expect(getUpdateInfo()?.url).toBe('https://brew.wimpys.world/#sidra');
+    expect(getUpdateInfo()?.url).toBe('https://github.com/Andre21372/amusic/releases');
     notifyFake.built[0].handlers.click();
-    expect(shell.openExternal).toHaveBeenCalledWith('https://brew.wimpys.world/#sidra');
+    expect(shell.openExternal).toHaveBeenCalledWith('https://github.com/Andre21372/amusic/releases');
     vi.mocked(getNotificationsEnabled).mockReturnValue(false);
   });
 });
