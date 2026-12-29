@@ -304,7 +304,12 @@ describe("Config store runtime behaviour", () => {
     expect(getDiscordEnabled()).toBe(false);
   });
 
-  it("getTheme defaults to apple-music", () => {
+  it("getTheme defaults to amusic-default", () => {
+    expect(getTheme()).toBe("amusic-default");
+  });
+
+  it("preserves an explicit original Apple Music theme selection", () => {
+    setTheme("apple-music");
     expect(getTheme()).toBe("apple-music");
   });
 

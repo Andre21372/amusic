@@ -51,9 +51,17 @@ describe('settings actions', () => {
   it('reads defaults and excludes account credentials from state', () => {
     config.setLastfmSession('private-session', 'listener');
     const state = getSettingsState();
-    expect(state).toMatchObject({ musicService: 'music', startPage: 'new', theme: 'apple-music', zoomFactor: 1 });
+    expect(state).toMatchObject({ musicService: 'music', startPage: 'new', theme: 'amusic-default', zoomFactor: 1 });
     expect(state.lastfm).toEqual({ available: true, customEndpoint: false, connected: true, enabled: false, username: 'listener' });
     expect(JSON.stringify(state)).not.toContain('private-session');
+  });
+
+  it('offers the AMusic default and original Apple Music appearance', () => {
+    const state = getSettingsState();
+    expect(state.options.theme).toContainEqual({ value: 'amusic-default', label: 'AMusic Default' });
+    expect(state.options.theme.some(option => option.value === 'apple-music')).toBe(true);
+    applySettingsAction({ type: 'theme', value: 'apple-music' });
+    expect(config.getTheme()).toBe('apple-music');
   });
 
   it('persists before runtime effects and publishes the new state', () => {
@@ -102,7 +110,7 @@ describe('settings actions', () => {
   ])('rejects unavailable or malformed actions: %j', action => {
     expect(() => applySettingsAction(action)).toThrow('Invalid settings action');
     expect(refreshTray).not.toHaveBeenCalled();
-    expect(config.getTheme()).toBe('apple-music');
+    expect(config.getTheme()).toBe('amusic-default');
   });
 
   it('translates the Custom Theme label and keeps its option value', async () => {
