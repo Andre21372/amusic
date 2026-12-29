@@ -83,7 +83,7 @@ body {
   var name = params.get('name') || 'AMusic';
   var version = params.get('version') || '';
   var description = params.get('description') || '';
-  var author = params.get('author') || 'Martin Wimpress';
+  var author = params.get('author') || 'André Scheermeijer';
   var license = params.get('license') || '';
   var aboutText = params.get('about') || 'About ' + name;
   var closeText = params.get('close') || 'Close';
@@ -98,8 +98,8 @@ body {
   document.getElementById('icon').alt = name;
   document.getElementById('version').textContent = versionPrefix + ' ' + version;
   document.getElementById('description').textContent = description;
-  document.getElementById('copyright').textContent = '\u00A9 ' + year + ' André Scheermeijer (AMusic)';
-  document.getElementById('attribution').textContent = 'Sidra — \u00A9 ' + year + ' ' + author + '. ' + copyrightSuffix;
+  document.getElementById('copyright').textContent = '\u00A9 ' + year + ' ' + author + ' (AMusic)';
+  document.getElementById('attribution').textContent = 'Sidra — \u00A9 ' + year + ' Martin Wimpress. ' + copyrightSuffix;
   document.getElementById('license').textContent = licensePrefix + ' ' + license;
   document.getElementById('close-btn').textContent = closeText;
   document.querySelector('.close-btn').addEventListener('click', function() { window.close(); });
