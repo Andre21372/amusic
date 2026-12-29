@@ -1,7 +1,7 @@
 "use strict";
 
 const { spawnSync } = require("node:child_process");
-const { mkdirSync, readFileSync, writeFileSync } = require("node:fs");
+const { existsSync, mkdirSync, readFileSync, writeFileSync } = require("node:fs");
 const path = require("node:path");
 
 function escapeXml(value) {
@@ -31,10 +31,11 @@ exports.generateAppStream = function generateAppStream(projectDir) {
    <url type="details">${escapeXml(`${repository}/releases/tag/${pkg.version}`)}</url>
   ` : ""}</release>
  </releases>` : "";
- const screenshot = revision ? `
+ // Only advertise a real AMusic screenshot that is present in the checkout.
+ const screenshot = revision && existsSync(path.join(projectDir, "assets", "amusic-screenshot.png")) ? `
  <screenshots>
   <screenshot type="default">
-   <image>${escapeXml(`${repository}/raw/${revision}/assets/sidra-screenshot.png`)}</image>
+   <image>${escapeXml(`${repository}/raw/${revision}/assets/amusic-screenshot.png`)}</image>
   </screenshot>
  </screenshots>` : "";
  const xml = `<?xml version="1.0" encoding="UTF-8"?>
