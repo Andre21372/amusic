@@ -40,6 +40,6 @@ Use [GitHub Issues](https://github.com/Andre21372/amusic/issues) if issue report
 
 ## License and attribution
 
-AMusic is derived from [Sidra](https://github.com/wimpysworld/sidra), created by Martin Wimpress and contributors. The original source history, copyright and contributor attribution are retained.
+AMusic is maintained by **André Scheermeijer**. AMusic is derived from [Sidra](https://github.com/wimpysworld/sidra), created by Martin Wimpress and contributors. The original source history, copyright and contributor attribution are retained.
 
 Licensed under the [Blue Oak Model License 1.0.0](LICENSE).

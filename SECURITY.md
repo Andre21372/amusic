@@ -8,7 +8,7 @@ Only the latest release is supported. Security fixes are released as patch versi
 
 **Do not open a public issue for security vulnerabilities.**
 
-[Report vulnerabilities privately](https://github.com/wimpysworld/sidra/security/advisories/new). Include:
+Use [AMusic's private vulnerability reporting](https://github.com/Andre21372/amusic/security/advisories/new) when enabled. Do not send AMusic-specific reports to the upstream project or disclose vulnerabilities in public issues. If private reporting is unavailable, wait for a private reporting channel to be established. Include:
 
 - Steps to reproduce
 - Affected versions
