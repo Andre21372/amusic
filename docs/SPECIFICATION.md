@@ -171,7 +171,7 @@ sidra/
 │   │                                 background, the body layout and the icon rule. Both pages
 │   │                                 load it with a <link>, so both carry `style-src 'self'` in
 │   │                                 their CSP. Must be listed in `asarUnpack`
-│   ├── sidra-logo.png             - Product logo used in About window
+│   ├── amusic-logo.png             - Product logo used in About window
 │   ├── locales/
 │   │   ├── loading.json           - 1 translation record: LOADING_TEXT
 │   │   ├── tray.json              - 37 translation records: tray menu, dock, Windows taskbar
@@ -184,11 +184,11 @@ sidra/
 │   ├── authStyleFix.css           - CSS injected into Apple auth iframes to hide
 │   │                                 unsupported passkey and "Sign in with iPhone" options
 │   └── icons/
-│       ├── sidraTemplate.png      - macOS tray (template image)
-│       ├── sidra-tray.png         - Windows tray
-│       ├── sidra-tray-outline.png - GNOME tray (outlined icon)
-│       ├── sidra-tray-dark.png    - Other Linux trays (dark theme)
-│       ├── sidra-tray-light.png   - Other Linux trays (light theme)
+│       ├── amusicTemplate.png      - macOS tray (template image)
+│       ├── amusic-tray.png         - Windows tray
+│       ├── amusic-tray-outline.png - GNOME tray (outlined icon)
+│       ├── amusic-tray-dark.png    - Other Linux trays (dark theme)
+│       ├── amusic-tray-light.png   - Other Linux trays (light theme)
 │       └── tray/menu/
 │           ├── dark/              - 18px dark-theme menu item PNGs
 │           └── light/             - 18px light-theme menu item PNGs
@@ -1158,10 +1158,10 @@ The context menu rebuilds on track change, playback state change, and volume cha
 
 | Platform | Icon | Notes |
 |----------|------|-------|
-| macOS | `sidraTemplate.png` | Template image; OS handles dark/light automatically |
-| Windows | `sidra-tray.png` | Static icon |
-| Linux (GNOME) | `sidra-tray-outline.png` | Fixed white icon with a charcoal outline for light and dark panels, independent of the app theme |
-| Linux (other desktops) | `sidra-tray-dark.png` or `sidra-tray-light.png` | Switches on `nativeTheme.shouldUseDarkColors` and updates when the theme changes |
+| macOS | `amusicTemplate.png` | Template image; OS handles dark/light automatically |
+| Windows | `amusic-tray.png` | Static icon |
+| Linux (GNOME) | `amusic-tray-outline.png` | Fixed white icon with a charcoal outline for light and dark panels, independent of the app theme |
+| Linux (other desktops) | `amusic-tray-dark.png` or `amusic-tray-light.png` | Switches on `nativeTheme.shouldUseDarkColors` and updates when the theme changes |
 
 GNOME detection matches a complete `GNOME` token in the colon-separated `XDG_CURRENT_DESKTOP` value, regardless of case. For example, `ubuntu:GNOME` matches. Missing or unrecognised values retain the theme-selected Linux icons.
 

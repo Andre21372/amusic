@@ -110,7 +110,7 @@ describe("AppStream metadata", () => {
     const revision = git(directory, ["rev-parse", "HEAD"]);
     const xml = readFileSync(generateAppStream(directory), "utf8");
     expect(xml).toContain(`/raw/${revision}/assets/amusic-screenshot.png`);
-    expect(xml).not.toContain("sidra-screenshot.png");
+    expect(xml).not.toContain("amusic-upstream-screenshot.png");
   });
 
   it("omits release history when a source archive has no Git metadata", () => {

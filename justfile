@@ -132,8 +132,8 @@ _generate-app-icons:
 # Generate DMG background PNGs from SVG source
 [private]
 _generate-dmg-background:
-    rsvg-convert -w 540 -h 380 -o build/background.png assets/source/sidra-background.svg
-    rsvg-convert -w 1080 -h 760 -o build/background@2x.png assets/source/sidra-background.svg
+    rsvg-convert -w 540 -h 380 -o build/background.png assets/source/amusic-background.svg
+    rsvg-convert -w 1080 -h 760 -o build/background@2x.png assets/source/amusic-background.svg
     optipng -strip all -o7 -quiet build/background.png build/background@2x.png
 
 # Generate tray icon PNGs from SVG source
@@ -141,38 +141,38 @@ _generate-dmg-background:
 _generate-tray-icon: _generate-tray-outline
     #!/usr/bin/env bash
     set -euo pipefail
-    src="assets/source/sidra-tray-symbol.svg"
+    src="assets/source/amusic-tray-symbol.svg"
     out="assets/icons"
     # macOS Template icons (black on transparent, macOS handles theme adaptation)
-    rsvg-convert -w 16 -h 16 -o "$out/sidraTemplate.png" "$src"
-    rsvg-convert -w 32 -h 32 -o "$out/sidraTemplate@2x.png" "$src"
+    rsvg-convert -w 16 -h 16 -o "$out/amusicTemplate.png" "$src"
+    rsvg-convert -w 32 -h 32 -o "$out/amusicTemplate@2x.png" "$src"
     # Black monochrome icons
-    rsvg-convert -w 24 -h 24 -o "$out/sidra-tray-light.png" "$src"
-    rsvg-convert -w 48 -h 48 -o "$out/sidra-tray-light@2x.png" "$src"
-    rsvg-convert -w 24 -h 24 -o "$out/sidra-tray.png" "$src"
-    rsvg-convert -w 48 -h 48 -o "$out/sidra-tray@2x.png" "$src"
+    rsvg-convert -w 24 -h 24 -o "$out/amusic-tray-light.png" "$src"
+    rsvg-convert -w 48 -h 48 -o "$out/amusic-tray-light@2x.png" "$src"
+    rsvg-convert -w 24 -h 24 -o "$out/amusic-tray.png" "$src"
+    rsvg-convert -w 48 -h 48 -o "$out/amusic-tray@2x.png" "$src"
     # White monochrome icons
     sed 's/<svg /<svg fill="#FFFFFF" /' "$src" \
-        | rsvg-convert -w 24 -h 24 -o "$out/sidra-tray-dark.png"
+        | rsvg-convert -w 24 -h 24 -o "$out/amusic-tray-dark.png"
     sed 's/<svg /<svg fill="#FFFFFF" /' "$src" \
-        | rsvg-convert -w 48 -h 48 -o "$out/sidra-tray-dark@2x.png"
+        | rsvg-convert -w 48 -h 48 -o "$out/amusic-tray-dark@2x.png"
     optipng -strip all -o7 -quiet \
-        "$out/sidraTemplate.png" \
-        "$out/sidraTemplate@2x.png" \
-        "$out/sidra-tray-light.png" \
-        "$out/sidra-tray-light@2x.png" \
-        "$out/sidra-tray-dark.png" \
-        "$out/sidra-tray-dark@2x.png" \
-        "$out/sidra-tray.png" \
-        "$out/sidra-tray@2x.png"
+        "$out/amusicTemplate.png" \
+        "$out/amusicTemplate@2x.png" \
+        "$out/amusic-tray-light.png" \
+        "$out/amusic-tray-light@2x.png" \
+        "$out/amusic-tray-dark.png" \
+        "$out/amusic-tray-dark@2x.png" \
+        "$out/amusic-tray.png" \
+        "$out/amusic-tray@2x.png"
 
 # Derive the outline SVG and generate GNOME tray icons
 [private]
 _generate-tray-outline:
     python3 scripts/generate-tray-outline.py
-    rsvg-convert -w 24 -h 24 -o assets/icons/sidra-tray-outline.png assets/source/sidra-tray-outline.svg
-    rsvg-convert -w 48 -h 48 -o assets/icons/sidra-tray-outline@2x.png assets/source/sidra-tray-outline.svg
-    optipng -strip all -o7 -quiet assets/icons/sidra-tray-outline.png assets/icons/sidra-tray-outline@2x.png
+    rsvg-convert -w 24 -h 24 -o assets/icons/amusic-tray-outline.png assets/source/amusic-tray-outline.svg
+    rsvg-convert -w 48 -h 48 -o assets/icons/amusic-tray-outline@2x.png assets/source/amusic-tray-outline.svg
+    optipng -strip all -o7 -quiet assets/icons/amusic-tray-outline.png assets/icons/amusic-tray-outline@2x.png
 
 # Generate tray menu icon PNGs from SVG sources
 [private]
