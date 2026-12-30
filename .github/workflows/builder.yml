@@ -185,10 +185,6 @@ jobs:
             arch: arm64
             runner: ubuntu-24.04-arm
             targets: "--linux AppImage deb rpm pacman flatpak --arm64"
-          - os: macos
-            arch: universal
-            runner: macos-latest
-            targets: "--mac dmg zip --x64 --arm64"
           - os: windows
             arch: amd64
             runner: windows-latest
@@ -218,7 +214,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Install uv
-        if: matrix.os == 'macos' || matrix.os == 'windows'
+        if: matrix.os == 'windows'
         uses: astral-sh/setup-uv@v10.4.0
       - name: Install packaging tooling
         if: matrix.os == 'linux'
@@ -325,16 +321,19 @@ jobs:
         with:
           path: release/
           merge-multiple: true
-      - name: Publish GitHub Release
+      - name: Prepare draft GitHub Release
         uses: softprops/action-gh-release@v3
         with:
+          # Review the tested artefacts and release notes before making the first release public.
+          draft: true
           generate_release_notes: true
           files: ${{ env.RELEASE_ARTEFACTS }}
 
   publish-snap:
     name: Publish Snap 📦
     needs: [sentinel, build]
-    if: startsWith(github.ref, 'refs/tags/') && needs.sentinel.result == 'success' && needs.build.result == 'success'
+    # Store publication is a separate, explicitly authorised operation.
+    if: false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -386,6 +385,8 @@ jobs:
   nix-hash:
     name: Nix Hash 🔑
     needs: [release]
+    # The inherited Nix package URLs must be migrated before enabling this job.
+    if: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
