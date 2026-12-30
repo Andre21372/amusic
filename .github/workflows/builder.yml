@@ -91,7 +91,9 @@ jobs:
       - name: Run actionlint
         run: |
           echo "::add-matcher::.github/actionlint-matcher.json"
-          actionlint -color
+          # These publication jobs are intentionally disabled; never remove their fail-closed guards.
+          # Ignore only actionlint's literal-false diagnostic; all other errors remain fatal.
+          actionlint -color -ignore '^condition "false" is always evaluated to false\. remove the if: section$'
 
   test-config:
     name: Test Config 🧪
