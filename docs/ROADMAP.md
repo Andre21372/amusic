@@ -12,13 +12,15 @@
 ## Phase 3 — Stability and regression validation
 
 - Build #10 (commit `fa7e96e`, 30 December 2026): 2,204 unit tests passed, zero failed, one skipped; configuration and lint checks passed.
-- Linux AMD64, Linux ARM64 and Windows AMD64 packages built successfully. macOS was cancelled because no hosted runner was acquired; the aggregate Sentinel job failed. macOS is not a supported release target for AMusic.
+- Linux AMD64, Linux ARM64 and Windows AMD64 packages built successfully. macOS was cancelled because no hosted runner was acquired; the aggregate Sentinel job failed. macOS is an experimental platform, not part of the supported Linux/Windows release matrix.
 - The maintainer installed the AMD64 DEB on Zorin OS and reported the new build appears to work. All six practical checks passed on build #9. Detailed repeat checks on build #10 and runtime checks on ARM64 and Windows have not been independently recorded.
 - Initial load of a new track in AMusic and Firefox took approximately the same time in the maintainer's informal comparison. The delay is not proven to originate in AMusic. No playback changes were made.
 
 ## Phase 4 — First public GitHub release
 
 See [release checklist](RELEASE-CHECKLIST.md). Do not publish until the release conditions are satisfied.
+
+A separate experimental macOS workflow builds Intel (x64) and Apple Silicon (arm64) test DMG/ZIP packages without production VMP signing or official publication. It does not gate Linux/Windows releases. Runtime playback, signing and notarisation remain unvalidated.
 
 ## Phase 5 — Features and improvements
 

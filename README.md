@@ -18,6 +18,8 @@ AMusic is an independent, open-source desktop application that brings Apple Musi
 
 AMusic 1.3.5 is currently being tested. The Linux AMD64 DEB test package has been successfully installed on Zorin OS, including Apple Music sign-in and initial operation. Linux ARM64 and Windows builds have also completed; their runtime behaviour has not yet been validated.
 
+Experimental macOS builds for Intel and Apple Silicon are produced separately when GitHub-hosted runners are available. They are test packages only; playback, production VMP signing and notarisation have not been validated. They do not form part of the supported Linux and Windows release.
+
 Linux playback does not currently support lossless Apple Music streaming. An Apple Music subscription is required for full streaming access.
 
 The AMusic implementation is on the [development branch](https://github.com/Andre21372/amusic/tree/feature/amusic-branding). The main branch still contains the original codebase pending integration.
