@@ -1,6 +1,6 @@
 ## How It Works
 
-Sidra loads `music.apple.com` directly inside CastLabs Electron (required for Widevine DRM on Linux - no other shell supports this).
+AMusic loads `music.apple.com` directly inside CastLabs Electron (required for Widevine DRM on Linux - no other shell supports this).
 A lightweight hook script is injected after page load that taps `MusicKit.getInstance()` events and forwards them over Electron IPC to the main process, which distributes them to platform integrations.
 
 ```
@@ -34,7 +34,6 @@ just run              # build and launch
 Sign in on first launch. Your session persists across relaunches. Run `just` with no arguments to list all available recipes for building, testing, debugging, and diagnostics.
 
 Run `just generate-assets` to regenerate application icons, the logo, DMG backgrounds, tray icons and menu icons from SVG sources.
-The command also composes the README image from screenshots.
 
 ### NixOS
 
@@ -60,7 +59,7 @@ Credentials are stored at `~/.config/evs/config.json`. The account is portable -
 
 ### Last.fm API credentials
 
-Official releases ship Last.fm API credentials. A build from this repository does not. Without credentials, Settings and the tray hide the Last.fm controls unless a valid custom endpoint is configured.
+AMusic test builds do not ship Last.fm API credentials. Without credentials, Settings and the tray hide the Last.fm controls unless a valid custom endpoint is configured.
 
 Register an API account at [last.fm/api/account/create](https://www.last.fm/api/account/create), then export the key and secret before building:
 
@@ -78,4 +77,4 @@ just run
 
 Environment variables win at runtime. The JSON file is the fallback that packaged builds use. That file is gitignored - the shared secret must never be committed. With neither variable set the build writes it empty, unless it already holds credentials, in which case it is left alone.
 
-See [`docs/SPECIFICATION.md`](https://github.com/wimpysworld/sidra/blob/main/docs/SPECIFICATION.md) for full technical detail: architecture, IPC event flow, MPRIS property checklist, platform media control implementation, and the complete feature inventory.
+See [`docs/SPECIFICATION.md`](https://github.com/Andre21372/amusic/blob/feature/amusic-branding/docs/SPECIFICATION.md) for full technical detail: architecture, IPC event flow, MPRIS property checklist, platform media control implementation, and the complete feature inventory.

@@ -36,7 +36,7 @@ Then launch AMusic from the applications menu under Sound & Video, or run `amusi
 
 ## Feedback and documentation
 
-Use [GitHub Issues](https://github.com/Andre21372/amusic/issues) if issue reporting is enabled, or the repository's available collaboration features, to report AMusic problems. The original project's [documentation](https://github.com/wimpysworld/sidra/wiki) is a useful reference for inherited functionality; some names and paths differ in AMusic.
+Use [GitHub Issues](https://github.com/Andre21372/amusic/issues) if issue reporting is enabled, or the repository's available collaboration features, to report AMusic problems. See the [AMusic documentation](wiki/Home.md) for configuration, controls and development. The original project's [documentation](https://github.com/wimpysworld/sidra/wiki) remains a reference for inherited functionality.
 
 ## License and attribution
 

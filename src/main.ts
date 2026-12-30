@@ -309,7 +309,7 @@ function createSplash(): {
   };
 }
 
-const DOCUMENTATION_URL = "https://github.com/wimpysworld/sidra/wiki";
+const DOCUMENTATION_URL = "https://github.com/Andre21372/amusic/blob/feature/amusic-branding/wiki/Home.md";
 
 function setupApplicationMenu(): void {
   if (process.env.SIDRA_DEVTOOLS === "1") {

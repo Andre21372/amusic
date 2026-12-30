@@ -251,7 +251,7 @@ function sendActivity(player: Player): void {
     : undefined;
 
   const buttons: Array<{ label: string; url: string }> = [
-    { label: app.getName(), url: "https://github.com/wimpysworld/sidra" },
+    { label: app.getName(), url: "https://github.com/Andre21372/amusic" },
   ];
   if (trackUrl) {
     const displayName = getService(getMusicService()).displayName;

@@ -1,4 +1,6 @@
-# Sidra - Specification
+# AMusic - Technical specification
+
+This specification is inherited from Sidra (Martin Wimpress and contributors). Historical observations, external service identifiers and internal contracts may intentionally retain upstream names; AMusic-specific runtime identity takes precedence.
 
 A minimal Apple Music desktop client. CastLabs Electron wraps `music.apple.com` and `classical.music.apple.com` directly, injecting a lightweight hook script to bridge MusicKit.js events to native platform media controls. `src/musicService.ts` holds the registry of both services. Apple maintains the UI; Sidra maintains the bridge.
 
@@ -502,9 +504,9 @@ The correct approach differs by platform. Conflating them is what goes wrong.
 
 ### Linux: Explicit MPRIS via dbus-next
 
-**Service name**: `org.mpris.MediaPlayer2.sidra`
+**Service name**: `org.mpris.MediaPlayer2.amusic`
 
-Chromium has a built-in MPRIS bridge (via `navigator.mediaSession`) that must be disabled to avoid conflicts. It registers as `org.mpris.MediaPlayer2.chromium.instance{PID}`, which is useless for app identity. Both Cider and apple-music-wrapper disable it and implement their own D-Bus service.
+Chromium has a built-in MPRIS bridge (via `navigator.mediaSession`) that must be disabled to avoid conflicts. It registers as `org.mpris.MediaPlayer2.chromium.instance{PID}`, which is useless for app identity.
 
 ```typescript
 // In main.ts, before app.whenReady()
@@ -663,7 +665,7 @@ Live playback verification should additionally cover Apple Music and Classical q
 
 ## Volume Sync
 
-Cider's MPRIS volume sync is one-directional (MPRIS to MusicKit only, no reliable MusicKit to MPRIS), with a feedback loop on `volumeDidChange`. Sidra fixes this with an ordered queue of pending echoes:
+AMusic implements bidirectional volume synchronisation with an ordered queue of pending echoes:
 
 ```
 MPRIS sets Volume
@@ -834,7 +836,7 @@ Themes are service-agnostic. `resolveTheme()` does not branch on the active serv
 
 ## Authentication
 
-Non-issue by design. Cider's auth breaks because it uses MusicKit.js with a developer token it controls and the OAuth user-token flow. Sidra loads `music.apple.com` - Apple handles authentication entirely. Identical to opening Chrome and navigating to `music.apple.com`.
+AMusic loads `music.apple.com` - Apple handles authentication entirely. Identical to opening Chrome and navigating to `music.apple.com`.
 
 The only implementation requirement: use a named persistent partition so cookies and localStorage survive between launches.
 
@@ -1323,7 +1325,7 @@ electron-updater manifest filenames are hardcoded and cannot be changed:
 |---|---|---|
 | Apple Music web app (DRM) | CastLabs Electron + `music.apple.com` | Widevine CDM auto-installs |
 | Auth | Apple's own web flow | Persistent partition; no developer tokens |
-| MPRIS (Linux) | `dbus-next` D-Bus service | `org.mpris.MediaPlayer2.sidra` |
+| MPRIS (Linux) | `dbus-next` D-Bus service | `org.mpris.MediaPlayer2.amusic` |
 | MPRIS primitives | play/pause/next/prev/seek/stop/OpenUri | Typed IPC with capability updates, bounded seeking and ordered Stop |
 | MPRIS metadata | title/artist/album/artwork/duration/trackId | Queue-item metadata, effective duration and timed radio songs |
 | MPRIS volume | Two-way with pending-echo queue | musicKitHook.js + main MPRIS plugin |
@@ -1376,7 +1378,7 @@ electron-updater manifest filenames are hardcoded and cannot be changed:
 
 | Feature | Notes |
 |---|---|
-| AirPlay casting | `airtunes2` node module (Cider v1 has this) |
+| AirPlay casting | `airtunes2` node module |
 
 ### Explicitly Out of Scope
 
