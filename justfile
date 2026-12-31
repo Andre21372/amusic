@@ -147,8 +147,9 @@ _generate-tray-icon: _generate-tray-outline
     sed 's/<svg /<svg fill="#171717" /' "$src" > "$src_dark"
     rsvg-convert -w 24 -h 24 -o "$out/amusic-tray-light.png" "$src_dark"
     rsvg-convert -w 48 -h 48 -o "$out/amusic-tray-light@2x.png" "$src_dark"
-    rsvg-convert -w 24 -h 24 -o "$out/amusic-tray.png" "$src_dark"
-    rsvg-convert -w 48 -h 48 -o "$out/amusic-tray@2x.png" "$src_dark"
+    # Windows uses the same contrast-safe outline as GNOME.
+    cp "$out/amusic-tray-outline.png" "$out/amusic-tray.png"
+    cp "$out/amusic-tray-outline@2x.png" "$out/amusic-tray@2x.png"
     # White monochrome icons
     sed 's/<svg /<svg fill="#FFFFFF" /' "$src" \
         | rsvg-convert -w 24 -h 24 -o "$out/amusic-tray-dark.png"

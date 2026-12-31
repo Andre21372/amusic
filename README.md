@@ -1,5 +1,7 @@
 # AMusic
 
+<img src="assets/amusic-icon.svg" alt="AMusic Audio A icon" width="120" height="120">
+
 **An unofficial Apple Music desktop client for Linux and Windows.**
 
 AMusic is an independent, open-source desktop application that brings Apple Music to the desktop using Apple's existing web player. It focuses on reliable playback, native desktop integration and a clean, familiar experience, with a distinct AMusic name, icon and startup screen. AMusic is not affiliated with or endorsed by Apple.
