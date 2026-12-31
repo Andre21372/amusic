@@ -16,6 +16,8 @@ concurrency:
 jobs:
   publish-snap-manual:
     name: Publish Snap (Manual) 📦
+    # Do not publish until AMusic has an independently registered Store package.
+    if: false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -51,7 +53,7 @@ jobs:
       - name: Upload Artefacts 📤
         uses: actions/upload-artifact@v7
         with:
-          name: sidra-snap-manual
+          name: amusic-snap-manual
           path: release/*.snap
           retention-days: 7
       - name: Locate Snap File 🔍
@@ -82,7 +84,7 @@ jobs:
       - name: Release Snap to Stable 🚀
         run: snapcraft release "$SNAP_NAME" "$SNAP_REVISION" "$SNAP_CHANNEL"
         env:
-          SNAP_NAME: sidra
+          SNAP_NAME: amusic
           SNAP_REVISION: ${{ steps.upload.outputs.revision }}
           SNAP_CHANNEL: stable
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
@@ -93,5 +95,5 @@ jobs:
             snapcraft revisions "$SNAP_NAME" --arch "$arch"
           done
         env:
-          SNAP_NAME: sidra
+          SNAP_NAME: amusic
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}

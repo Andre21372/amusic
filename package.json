@@ -1,8 +1,8 @@
 {
-  "name": "sidra",
-  "productName": "Sidra",
+  "name": "amusic",
+  "productName": "AMusic",
   "version": "1.3.5",
-  "description": "An elegant Apple Music desktop client for Linux, macOS and Windows. No frippery, just quality 🍎",
+  "description": "An unofficial Apple Music desktop client for Linux and Windows.",
   "main": "dist/main.js",
   "scripts": {
     "prebuild": "node scripts/inject-lastfm-credentials.cjs",
@@ -10,8 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "author": "Martin Wimpress <code@wimpress.io>",
-  "homepage": "https://github.com/wimpysworld/sidra",
+  "author": "André Scheermeijer <88334596+Andre21372@users.noreply.github.com>",
+  "homepage": "https://github.com/Andre21372/amusic",
   "license": "BlueOak-1.0.0",
   "type": "commonjs",
   "devDependencies": {
@@ -29,23 +29,23 @@
   },
   "overrides": {
     "@electron/universal": {
-      "minimatch@>=7 <11.0.10": "11.0.10"
+      "minimatch@>=7 <11.0.25": "11.0.25"
     },
     "app-builder-lib": {
-      "minimatch@>=7 <11.0.10": "11.0.10"
+      "minimatch@>=7 <11.0.25": "11.0.25"
     },
-    "brace-expansion": ">=5.0.6",
+    "brace-expansion": "5.1.6",
     "semver@>=7 <7.8.6": "7.8.6",
-    "tar": ">=8.0.5",
+    "tar": "8.2.2",
     "undici": "7.30.1"
   },
   "build": {
-    "appId": "world.wimpys.sidra",
-    "copyright": "Copyright (c) Martin Wimpress",
+    "appId": "io.github.andre21372.amusic",
+    "copyright": "Copyright © 2026 André Scheermeijer (AMusic); original Sidra copyright Martin Wimpress and contributors",
     "publish": {
       "provider": "github",
-      "owner": "wimpysworld",
-      "repo": "sidra"
+      "owner": "Andre21372",
+      "repo": "amusic"
     },
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "asar": true,
@@ -65,7 +65,7 @@
       "assets/about.html",
       "assets/authFrameFix.js",
       "assets/authStyleFix.css",
-      "assets/sidra-logo.png",
+      "assets/amusic-logo.png",
       "assets/splash.html",
       "assets/styleFix.css",
       "assets/windowChrome.css"
@@ -95,33 +95,34 @@
         "flatpak",
         "snap"
       ],
-      "category": "Audio",
-      "executableName": "sidra",
+      "category": "AudioVideo",
+      "executableName": "amusic",
       "desktop": {
         "entry": {
           "Actions": "PlayPause;Next;Previous;Stop;",
-          "MimeType": "x-scheme-handler/itms;"
+          "MimeType": "x-scheme-handler/itms;",
+          "Categories": "AudioVideo;Audio;Player;"
         },
         "desktopActions": {
           "PlayPause": {
             "Name": "Play-Pause",
             "Name[de]": "Abspielen-Pausieren",
-            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.sidra /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause"
+            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.amusic /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause"
           },
           "Next": {
             "Name": "Next",
             "Name[de]": "Nächstes",
-            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.sidra /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next"
+            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.amusic /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next"
           },
           "Previous": {
             "Name": "Previous",
             "Name[de]": "Vorheriges",
-            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.sidra /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous"
+            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.amusic /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous"
           },
           "Stop": {
             "Name": "Stop",
             "Name[de]": "Stop",
-            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.sidra /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Stop"
+            "Exec": "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.amusic /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Stop"
           }
         }
       }
@@ -138,11 +139,11 @@
       "artifactName": "${productName}-${os}-${arch}.${ext}"
     },
     "deb": {
-      "maintainer": "Martin Wimpress <code@wimpress.io>",
+      "maintainer": "André Scheermeijer <88334596+Andre21372@users.noreply.github.com>",
       "priority": "optional"
     },
     "rpm": {
-      "vendor": "Martin Wimpress",
+      "vendor": "André Scheermeijer",
       "fpm": [
         "--rpm-rpmbuild-define",
         "_build_id_links none"
@@ -208,7 +209,7 @@
         "--device=dri",
         "--socket=pulseaudio",
         "--share=network",
-        "--own-name=org.mpris.MediaPlayer2.sidra",
+        "--own-name=org.mpris.MediaPlayer2.amusic",
         "--talk-name=org.freedesktop.Notifications",
         "--talk-name=org.kde.StatusNotifierWatcher"
       ]
@@ -218,7 +219,7 @@
       "core24": {
         "confinement": "strict",
         "grade": "stable",
-        "summary": "An elegant Apple Music desktop client",
+        "summary": "An unofficial Apple Music desktop client",
         "plugs": [
           "default",
           "browser-support",
@@ -227,7 +228,7 @@
         "slots": [
           {
             "mpris": {
-              "name": "sidra"
+              "name": "amusic"
             }
           }
         ],

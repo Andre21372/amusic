@@ -1,0 +1,78 @@
+name: macOS Builder (Experimental)
+
+on:
+  # Permit the initial experimental run without first merging into main.
+  push:
+    branches: [feature/amusic-branding]
+    paths:
+      - '.github/workflows/builder-macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-experimental-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Experimental macOS (${{ matrix.arch }})
+    # Never use this workflow for a tag or official release.
+    if: github.ref_type == 'branch'
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: macos-15-intel
+            mach_arch: x86_64
+          - arch: arm64
+            runner: macos-15
+            mach_arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Compile TypeScript
+        run: npm run build
+      - name: Run unit tests
+        run: npm test
+      # Keep the existing macOS package configuration and VMP hook.
+      # Branch test builds do not use production signing credentials.
+      - name: Build experimental packages
+        run: npx electron-builder --publish never --mac dmg zip --${{ matrix.arch }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Check packaged application architecture
+        shell: bash
+        env:
+          EXPECTED_ARCH: ${{ matrix.mach_arch }}
+        run: |
+          set -euo pipefail
+          executable=$(find release -type f -path '*/AMusic.app/Contents/MacOS/AMusic' -print -quit)
+          if [[ -z "$executable" ]]; then
+            echo "Packaged AMusic executable not found"
+            exit 1
+          fi
+          actual_arch=$(lipo -archs "$executable")
+          echo "Packaged architecture: $actual_arch"
+          [[ "$actual_arch" == "$EXPECTED_ARCH" ]]
+      - name: Upload experimental test packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: amusic-experimental-macos-${{ matrix.arch }}
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+          retention-days: 7

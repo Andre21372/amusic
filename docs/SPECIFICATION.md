@@ -1,4 +1,6 @@
-# Sidra - Specification
+# AMusic - Technical specification
+
+This specification is inherited from Sidra (Martin Wimpress and contributors). Historical observations, external service identifiers and internal contracts may intentionally retain upstream names; AMusic-specific runtime identity takes precedence.
 
 A minimal Apple Music desktop client. CastLabs Electron wraps `music.apple.com` and `classical.music.apple.com` directly, injecting a lightweight hook script to bridge MusicKit.js events to native platform media controls. `src/musicService.ts` holds the registry of both services. Apple maintains the UI; Sidra maintains the bridge.
 
@@ -171,7 +173,7 @@ sidra/
 │   │                                 background, the body layout and the icon rule. Both pages
 │   │                                 load it with a <link>, so both carry `style-src 'self'` in
 │   │                                 their CSP. Must be listed in `asarUnpack`
-│   ├── sidra-logo.png             - Product logo used in About window
+│   ├── amusic-logo.png             - Product logo used in About window
 │   ├── locales/
 │   │   ├── loading.json           - 1 translation record: LOADING_TEXT
 │   │   ├── tray.json              - 37 translation records: tray menu, dock, Windows taskbar
@@ -184,11 +186,11 @@ sidra/
 │   ├── authStyleFix.css           - CSS injected into Apple auth iframes to hide
 │   │                                 unsupported passkey and "Sign in with iPhone" options
 │   └── icons/
-│       ├── sidraTemplate.png      - macOS tray (template image)
-│       ├── sidra-tray.png         - Windows tray
-│       ├── sidra-tray-outline.png - GNOME tray (outlined icon)
-│       ├── sidra-tray-dark.png    - Other Linux trays (dark theme)
-│       ├── sidra-tray-light.png   - Other Linux trays (light theme)
+│       ├── amusicTemplate.png      - macOS tray (template image)
+│       ├── amusic-tray.png         - Windows tray
+│       ├── amusic-tray-outline.png - GNOME tray (outlined icon)
+│       ├── amusic-tray-dark.png    - Other Linux trays (dark theme)
+│       ├── amusic-tray-light.png   - Other Linux trays (light theme)
 │       └── tray/menu/
 │           ├── dark/              - 18px dark-theme menu item PNGs
 │           └── light/             - 18px light-theme menu item PNGs
@@ -502,9 +504,9 @@ The correct approach differs by platform. Conflating them is what goes wrong.
 
 ### Linux: Explicit MPRIS via dbus-next
 
-**Service name**: `org.mpris.MediaPlayer2.sidra`
+**Service name**: `org.mpris.MediaPlayer2.amusic`
 
-Chromium has a built-in MPRIS bridge (via `navigator.mediaSession`) that must be disabled to avoid conflicts. It registers as `org.mpris.MediaPlayer2.chromium.instance{PID}`, which is useless for app identity. Both Cider and apple-music-wrapper disable it and implement their own D-Bus service.
+Chromium has a built-in MPRIS bridge (via `navigator.mediaSession`) that must be disabled to avoid conflicts. It registers as `org.mpris.MediaPlayer2.chromium.instance{PID}`, which is useless for app identity.
 
 ```typescript
 // In main.ts, before app.whenReady()
@@ -663,7 +665,7 @@ Live playback verification should additionally cover Apple Music and Classical q
 
 ## Volume Sync
 
-Cider's MPRIS volume sync is one-directional (MPRIS to MusicKit only, no reliable MusicKit to MPRIS), with a feedback loop on `volumeDidChange`. Sidra fixes this with an ordered queue of pending echoes:
+AMusic implements bidirectional volume synchronisation with an ordered queue of pending echoes:
 
 ```
 MPRIS sets Volume
@@ -834,7 +836,7 @@ Themes are service-agnostic. `resolveTheme()` does not branch on the active serv
 
 ## Authentication
 
-Non-issue by design. Cider's auth breaks because it uses MusicKit.js with a developer token it controls and the OAuth user-token flow. Sidra loads `music.apple.com` - Apple handles authentication entirely. Identical to opening Chrome and navigating to `music.apple.com`.
+AMusic loads `music.apple.com` - Apple handles authentication entirely. Identical to opening Chrome and navigating to `music.apple.com`.
 
 The only implementation requirement: use a named persistent partition so cookies and localStorage survive between launches.
 
@@ -1158,10 +1160,10 @@ The context menu rebuilds on track change, playback state change, and volume cha
 
 | Platform | Icon | Notes |
 |----------|------|-------|
-| macOS | `sidraTemplate.png` | Template image; OS handles dark/light automatically |
-| Windows | `sidra-tray.png` | Static icon |
-| Linux (GNOME) | `sidra-tray-outline.png` | Fixed white icon with a charcoal outline for light and dark panels, independent of the app theme |
-| Linux (other desktops) | `sidra-tray-dark.png` or `sidra-tray-light.png` | Switches on `nativeTheme.shouldUseDarkColors` and updates when the theme changes |
+| macOS | `amusicTemplate.png` | Template image; OS handles dark/light automatically |
+| Windows | `amusic-tray.png` | Static icon |
+| Linux (GNOME) | `amusic-tray-outline.png` | Fixed white icon with a charcoal outline for light and dark panels, independent of the app theme |
+| Linux (other desktops) | `amusic-tray-dark.png` or `amusic-tray-light.png` | Switches on `nativeTheme.shouldUseDarkColors` and updates when the theme changes |
 
 GNOME detection matches a complete `GNOME` token in the colon-separated `XDG_CURRENT_DESKTOP` value, regardless of case. For example, `ubuntu:GNOME` matches. Missing or unrecognised values retain the theme-selected Linux icons.
 
@@ -1323,7 +1325,7 @@ electron-updater manifest filenames are hardcoded and cannot be changed:
 |---|---|---|
 | Apple Music web app (DRM) | CastLabs Electron + `music.apple.com` | Widevine CDM auto-installs |
 | Auth | Apple's own web flow | Persistent partition; no developer tokens |
-| MPRIS (Linux) | `dbus-next` D-Bus service | `org.mpris.MediaPlayer2.sidra` |
+| MPRIS (Linux) | `dbus-next` D-Bus service | `org.mpris.MediaPlayer2.amusic` |
 | MPRIS primitives | play/pause/next/prev/seek/stop/OpenUri | Typed IPC with capability updates, bounded seeking and ordered Stop |
 | MPRIS metadata | title/artist/album/artwork/duration/trackId | Queue-item metadata, effective duration and timed radio songs |
 | MPRIS volume | Two-way with pending-echo queue | musicKitHook.js + main MPRIS plugin |
@@ -1376,7 +1378,7 @@ electron-updater manifest filenames are hardcoded and cannot be changed:
 
 | Feature | Notes |
 |---|---|
-| AirPlay casting | `airtunes2` node module (Cider v1 has this) |
+| AirPlay casting | `airtunes2` node module |
 
 ### Explicitly Out of Scope
 

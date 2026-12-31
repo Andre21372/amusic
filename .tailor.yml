@@ -5,8 +5,8 @@ languages:
   javascript: true
 
 repository:
-  description: "An elegant Apple Music desktop client for Linux, macOS and Windows. No frippery, just quality 🍎"
-  homepage: https://sidra.wimpys.world
+  description: "An unofficial Apple Music desktop client for Linux and Windows."
+  homepage: https://github.com/Andre21372/amusic
   has_wiki: true
   has_discussions: false
   has_projects: false
@@ -146,18 +146,11 @@ ruleset:
 # branch: omit to use the current repository default branch.
 # cname: omit to preserve the domain, use "" to clear it, or set a domain.
 pages:
-  enabled: true
+  enabled: false
   generator: static
   path: pages
-  cname: sidra.wimpys.world
-  links:
-    website: https://wimpys.world/
-    bluesky: https://bsky.app/profile/wimpys.world
-    mastodon: "https://wimpysworld.social/@martin"
-    linkedin: https://linkedin.com/in/martinwimpress
-    discord: https://discord.com/invite/vUsydfP
-    podcast: https://linuxmatters.sh
-    github_sponsors: https://github.com/sponsors/flexiondotorg
+  cname: ""
+  links: {}
   # branch: main
   # cname: www.example.com
   # Static only. Omit links to leave the page unchanged; {} clears its marked links.
@@ -168,7 +161,7 @@ pages:
 
 # Social assets are opt-in. Omission or enabled: false leaves social assets unmanaged.
 social:
-  enabled: true
+  enabled: false
   theme: dark
   accent: "#b83b5e"
   og:

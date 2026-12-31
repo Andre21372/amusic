@@ -116,13 +116,8 @@ validate:
     @ELECTRON_SKIP_BINARY_DOWNLOAD=1 node scripts/validate-build-config.cjs
     npm audit --omit=dev
 
-# Generate all app, logo, DMG, tray, menu and README assets
-generate-assets: _generate-app-icons _generate-dmg-background _generate-tray-icon _generate-menu-icons _generate-readme-image
-
-# Compose the README image from the original screenshots
-[private]
-_generate-readme-image:
-    python3 scripts/generate-readme-image.py
+# Generate all app, logo, DMG, tray and menu assets
+generate-assets: _generate-app-icons _generate-dmg-background _generate-tray-icon _generate-menu-icons
 
 # Generate app icons and the shared logo from the squircle SVG source
 [private]
@@ -132,8 +127,8 @@ _generate-app-icons:
 # Generate DMG background PNGs from SVG source
 [private]
 _generate-dmg-background:
-    rsvg-convert -w 540 -h 380 -o build/background.png assets/source/sidra-background.svg
-    rsvg-convert -w 1080 -h 760 -o build/background@2x.png assets/source/sidra-background.svg
+    rsvg-convert -w 540 -h 380 -o build/background.png assets/source/amusic-background.svg
+    rsvg-convert -w 1080 -h 760 -o build/background@2x.png assets/source/amusic-background.svg
     optipng -strip all -o7 -quiet build/background.png build/background@2x.png
 
 # Generate tray icon PNGs from SVG source
@@ -141,38 +136,42 @@ _generate-dmg-background:
 _generate-tray-icon: _generate-tray-outline
     #!/usr/bin/env bash
     set -euo pipefail
-    src="assets/source/sidra-tray-symbol.svg"
+    src="assets/source/amusic-tray-symbol.svg"
     out="assets/icons"
     # macOS Template icons (black on transparent, macOS handles theme adaptation)
-    rsvg-convert -w 16 -h 16 -o "$out/sidraTemplate.png" "$src"
-    rsvg-convert -w 32 -h 32 -o "$out/sidraTemplate@2x.png" "$src"
-    # Black monochrome icons
-    rsvg-convert -w 24 -h 24 -o "$out/sidra-tray-light.png" "$src"
-    rsvg-convert -w 48 -h 48 -o "$out/sidra-tray-light@2x.png" "$src"
-    rsvg-convert -w 24 -h 24 -o "$out/sidra-tray.png" "$src"
-    rsvg-convert -w 48 -h 48 -o "$out/sidra-tray@2x.png" "$src"
+    rsvg-convert -w 16 -h 16 -o "$out/amusicTemplate.png" "$src"
+    rsvg-convert -w 32 -h 32 -o "$out/amusicTemplate@2x.png" "$src"
+    # Dark monochrome icons for light backgrounds
+    src_dark=$(mktemp)
+    trap 'rm -f "$src_dark"' EXIT
+    sed 's/<svg /<svg fill="#171717" /' "$src" > "$src_dark"
+    rsvg-convert -w 24 -h 24 -o "$out/amusic-tray-light.png" "$src_dark"
+    rsvg-convert -w 48 -h 48 -o "$out/amusic-tray-light@2x.png" "$src_dark"
+    # Windows uses the same contrast-safe outline as GNOME.
+    cp "$out/amusic-tray-outline.png" "$out/amusic-tray.png"
+    cp "$out/amusic-tray-outline@2x.png" "$out/amusic-tray@2x.png"
     # White monochrome icons
     sed 's/<svg /<svg fill="#FFFFFF" /' "$src" \
-        | rsvg-convert -w 24 -h 24 -o "$out/sidra-tray-dark.png"
+        | rsvg-convert -w 24 -h 24 -o "$out/amusic-tray-dark.png"
     sed 's/<svg /<svg fill="#FFFFFF" /' "$src" \
-        | rsvg-convert -w 48 -h 48 -o "$out/sidra-tray-dark@2x.png"
+        | rsvg-convert -w 48 -h 48 -o "$out/amusic-tray-dark@2x.png"
     optipng -strip all -o7 -quiet \
-        "$out/sidraTemplate.png" \
-        "$out/sidraTemplate@2x.png" \
-        "$out/sidra-tray-light.png" \
-        "$out/sidra-tray-light@2x.png" \
-        "$out/sidra-tray-dark.png" \
-        "$out/sidra-tray-dark@2x.png" \
-        "$out/sidra-tray.png" \
-        "$out/sidra-tray@2x.png"
+        "$out/amusicTemplate.png" \
+        "$out/amusicTemplate@2x.png" \
+        "$out/amusic-tray-light.png" \
+        "$out/amusic-tray-light@2x.png" \
+        "$out/amusic-tray-dark.png" \
+        "$out/amusic-tray-dark@2x.png" \
+        "$out/amusic-tray.png" \
+        "$out/amusic-tray@2x.png"
 
 # Derive the outline SVG and generate GNOME tray icons
 [private]
 _generate-tray-outline:
     python3 scripts/generate-tray-outline.py
-    rsvg-convert -w 24 -h 24 -o assets/icons/sidra-tray-outline.png assets/source/sidra-tray-outline.svg
-    rsvg-convert -w 48 -h 48 -o assets/icons/sidra-tray-outline@2x.png assets/source/sidra-tray-outline.svg
-    optipng -strip all -o7 -quiet assets/icons/sidra-tray-outline.png assets/icons/sidra-tray-outline@2x.png
+    rsvg-convert -w 24 -h 24 -o assets/icons/amusic-tray-outline.png assets/source/amusic-tray-outline.svg
+    rsvg-convert -w 48 -h 48 -o assets/icons/amusic-tray-outline@2x.png assets/source/amusic-tray-outline.svg
+    optipng -strip all -o7 -quiet assets/icons/amusic-tray-outline.png assets/icons/amusic-tray-outline@2x.png
 
 # Generate tray menu icon PNGs from SVG sources
 [private]
@@ -201,21 +200,21 @@ clean:
     rm -rf dist/
 
 # The cache directory is lowercase because src/artwork.ts builds it from app.getName().toLowerCase()
-# Clear all Sidra user data and caches
+# Clear all AMusic user data and caches
 [macos]
 clear:
-    rm -rf ~/Library/Application\ Support/Sidra
-    rm -rf ~/Library/Caches/sidra
-    rm -rf ~/Library/Logs/Sidra
-    @echo "Sidra data cleared"
+    rm -rf ~/Library/Application\ Support/AMusic
+    rm -rf ~/Library/Caches/amusic
+    rm -rf ~/Library/Logs/AMusic
+    @echo "AMusic data cleared"
 
 # The cache directory is lowercase because src/artwork.ts builds it from app.getName().toLowerCase()
-# Clear all Sidra user data and caches
+# Clear all AMusic user data and caches
 [linux]
 clear:
-    rm -rf ~/.config/Sidra
-    rm -rf ~/.cache/sidra
-    @echo "Sidra data cleared"
+    rm -rf ~/.config/AMusic
+    rm -rf ~/.cache/amusic
+    @echo "AMusic data cleared"
 
 # This recipe makes a fast local package, not a release build. Add release targets to
 # .github/workflows/builder.yml and package.json build.linux.target instead.
@@ -237,14 +236,14 @@ package: build
 # Show log file location and tail recent entries
 [linux]
 logs:
-    @echo "Log file: ~/.config/Sidra/logs/main.log"
-    @tail -50 ~/.config/Sidra/logs/main.log 2>/dev/null || echo "No log file yet. Run the app first."
+    @echo "Log file: ~/.config/AMusic/logs/main.log"
+    @tail -50 ~/.config/AMusic/logs/main.log 2>/dev/null || echo "No log file yet. Run the app first."
 
 # Show log file location and tail recent entries
 [macos]
 logs:
-    @echo "Log file: ~/Library/Logs/Sidra/main.log"
-    @tail -50 ~/Library/Logs/Sidra/main.log 2>/dev/null || echo "No log file yet. Run the app first."
+    @echo "Log file: ~/Library/Logs/AMusic/main.log"
+    @tail -50 ~/Library/Logs/AMusic/main.log 2>/dev/null || echo "No log file yet. Run the app first."
 
 # Cut a release: just release 1.2.3
 release VERSION:

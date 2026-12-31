@@ -381,7 +381,7 @@ describe("main bootstrap", () => {
     expect(bootstrap.browserWindow).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({
-        name: "sidra-main",
+        name: "amusic-main",
         width: 1280,
         height: 800,
         windowStatePersistence: { bounds: true, displayMode: false },
@@ -411,7 +411,7 @@ describe("main bootstrap", () => {
         title: "Test Player",
         show: false,
         webPreferences: expect.objectContaining({
-          partition: "persist:sidra",
+          partition: "persist:amusic",
           nodeIntegration: false,
           contextIsolation: true,
           spellcheck: false,

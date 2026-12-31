@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ const sourcePackage = JSON.parse(readFileSync("package.json", "utf8")) as typeof
 const directories: string[] = [];
 
 function fixture() {
-  const directory = mkdtempSync(path.join(tmpdir(), "sidra-appstream-"));
+  const directory = mkdtempSync(path.join(tmpdir(), "amusic-appstream-"));
   directories.push(directory);
   writeFileSync(path.join(directory, "package.json"), JSON.stringify(sourcePackage));
   return directory;
@@ -50,7 +50,7 @@ describe("AppStream metadata", () => {
     pkg.productName = 'Music & <Friends> "Edition"';
     pkg.license = "MIT";
     pkg.homepage = "https://example.com/?one=1&two=2";
-    pkg.build.publish = { provider: "github", owner: "example", repo: "music" };
+    pkg.build.publish = { provider: "github", owner: "Example", repo: "music" };
     pkg.build.snapcraft.core24.summary = "Music & more";
     writeFileSync(path.join(directory, "package.json"), JSON.stringify(pkg));
 
@@ -64,8 +64,15 @@ describe("AppStream metadata", () => {
     expect(xml).toContain("<summary>Music &amp; more</summary>");
     expect(xml).toContain("<project_license>MIT</project_license>");
     expect(xml).toContain("https://example.com/?one=1&amp;two=2</url>");
-    expect(xml).toContain("https://github.com/example/music/issues</url>");
+    expect(xml).toContain("https://github.com/Example/music/issues</url>");
     expect(xml).not.toMatch(/Discord|controller/);
+  });
+
+  it("normalises the AMusic publisher ID while preserving the repository URL", () => {
+    const directory = fixture();
+    const xml = readFileSync(generateAppStream(directory), "utf8");
+    expect(xml).toContain('<developer id="io.github.andre21372">');
+    expect(xml).toContain("https://github.com/Andre21372/amusic/issues");
   });
 
   it("uses the annotated release tag date, not the source commit date", () => {
@@ -79,7 +86,7 @@ describe("AppStream metadata", () => {
     const xml = readFileSync(generateAppStream(directory), "utf8");
     expect(xml).toContain(`version="${sourcePackage.version}" date="2026-10-20" type="stable"`);
     expect(xml).toContain(`/releases/tag/${sourcePackage.version}</url>`);
-    expect(xml).toContain(`/raw/${sourcePackage.version}/assets/sidra-screenshot.png`);
+    expect(xml).not.toContain("<screenshots>");
     expect(xml).toContain("<name>Example Developer</name>");
     expect(xml).not.toContain("developer@example.com");
   });
@@ -87,11 +94,23 @@ describe("AppStream metadata", () => {
   it("marks an untagged version as development without a release URL", () => {
     const directory = fixture();
     initialiseGit(directory);
-    const revision = git(directory, ["rev-parse", "HEAD"]);
     const xml = readFileSync(generateAppStream(directory), "utf8");
     expect(xml).toContain(`version="${sourcePackage.version}" date="2026-10-18" type="development"`);
     expect(xml).not.toContain("/releases/tag/");
-    expect(xml).toContain(`/raw/${revision}/assets/sidra-screenshot.png`);
+    expect(xml).not.toContain("<screenshots>");
+  });
+
+  it("advertises an AMusic screenshot only when provided", () => {
+    const directory = fixture();
+    mkdirSync(path.join(directory, "assets"));
+    writeFileSync(path.join(directory, "assets", "amusic-screenshot.png"), "fixture");
+    initialiseGit(directory);
+    git(directory, ["add", "assets/amusic-screenshot.png"]);
+    git(directory, ["-c", "commit.gpgsign=false", "commit", "-m", "Add AMusic screenshot"]);
+    const revision = git(directory, ["rev-parse", "HEAD"]);
+    const xml = readFileSync(generateAppStream(directory), "utf8");
+    expect(xml).toContain(`/raw/${revision}/assets/amusic-screenshot.png`);
+    expect(xml).not.toContain("amusic-upstream-screenshot.png");
   });
 
   it("omits release history when a source archive has no Git metadata", () => {

@@ -21,13 +21,13 @@ const UPDATE_CHECK_TIMEOUT_MS = 10000;
 const updateLog = log.scope("update");
 
 const GITHUB_API_URL =
-  "https://api.github.com/repos/wimpysworld/sidra/releases/latest";
+  "https://api.github.com/repos/Andre21372/amusic/releases/latest";
 
 /** Haberdasher repository pages, keyed by electron-builder's package-type value. */
 const PACKAGE_TYPE_URLS = new Map([
-  ["deb", "https://apt.wimpys.world/#sidra"],
-  ["rpm", "https://rpm.wimpys.world/#sidra"],
-  ["pacman", "https://pkg.wimpys.world/#sidra"],
+  ["deb", "https://github.com/Andre21372/amusic/releases"],
+  ["rpm", "https://github.com/Andre21372/amusic/releases"],
+  ["pacman", "https://github.com/Andre21372/amusic/releases"],
 ]);
 
 /**
@@ -45,12 +45,12 @@ export function isNsisInstall(): boolean {
  * electron-builder writes resources/package-type for its deb, rpm, and pacman targets.
  */
 export function updatePageUrl(releaseUrl: string): string {
-  if (process.env.SNAP) return "https://snapcraft.io/sidra";
-  if (process.env.FLATPAK_ID) return "https://flatpak.wimpys.world/#sidra";
+  if (process.env.SNAP) return "https://github.com/Andre21372/amusic/releases";
+  if (process.env.FLATPAK_ID) return "https://github.com/Andre21372/amusic/releases";
   if (!app.isPackaged) return releaseUrl;
   // The Nix package unpacks the release .deb or .dmg, so its package type names the wrong repository.
   if (process.resourcesPath.startsWith("/nix/store/")) {
-    return "https://nix.wimpys.world/#sidra";
+    return "https://github.com/Andre21372/amusic/releases";
   }
   if (process.platform === "linux") {
     try {
@@ -62,10 +62,10 @@ export function updatePageUrl(releaseUrl: string): string {
       return releaseUrl;
     }
   }
-  if (process.platform === "darwin") return "https://brew.wimpys.world/#sidra";
+  if (process.platform === "darwin") return "https://github.com/Andre21372/amusic/releases";
   // An NSIS install reaches this check only when auto-update is turned off.
   if (process.platform === "win32") {
-    return isNsisInstall() ? releaseUrl : "https://scoop.wimpys.world/#sidra";
+    return isNsisInstall() ? releaseUrl : "https://github.com/Andre21372/amusic/releases";
   }
   return releaseUrl;
 }

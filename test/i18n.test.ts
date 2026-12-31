@@ -104,7 +104,7 @@ describe("translated UI labels", () => {
     expect(i18n.getDiscordArtistText(null)).toBe("par Artiste inconnu");
     expect(i18n.getDiscordArtistText("$&")).toBe("par $&");
     expect(i18n.getAboutStrings().description).toBe(
-      "Un client de bureau minimaliste pour Apple Music.",
+      "Un client de bureau non officiel pour Apple Music sur Linux et Windows.",
     );
     expect(i18n.getLoadingText().lang).toBe("fr");
   });

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>AMusic</title>
+  <defs>
+    <linearGradient id="tile" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#ff6177"/>
+      <stop offset="1" stop-color="#e51b42"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="url(#tile)"/>
+  <path d="M31 94 L59 32 Q64 23 69 32 L97 94" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="70" width="5" height="12" rx="2.5" fill="#ffffff"/>
+  <rect x="53" y="65" width="5" height="22" rx="2.5" fill="#ffffff"/>
+  <rect x="62" y="60" width="5" height="32" rx="2.5" fill="#ffffff"/>
+  <rect x="71" y="65" width="5" height="22" rx="2.5" fill="#ffffff"/>
+  <rect x="80" y="70" width="5" height="12" rx="2.5" fill="#ffffff"/>
+</svg>

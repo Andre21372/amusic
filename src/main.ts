@@ -144,7 +144,7 @@ app.on("child-process-gone", (_event, details) => {
 // --- App identity: must be set before app.whenReady() on Windows, or neither
 // desktop notifications nor the GSMTC media identity attach to Sidra ---
 if (process.platform === "win32") {
-  app.setAppUserModelId("com.wimpysworld.sidra");
+  app.setAppUserModelId("io.github.andre21372.amusic");
 }
 
 // --- Platform switches: must run before app.whenReady() ---
@@ -309,7 +309,7 @@ function createSplash(): {
   };
 }
 
-const DOCUMENTATION_URL = "https://github.com/wimpysworld/sidra/wiki";
+const DOCUMENTATION_URL = "https://github.com/Andre21372/amusic/blob/feature/amusic-branding/wiki/Home.md";
 
 function setupApplicationMenu(): void {
   if (process.env.SIDRA_DEVTOOLS === "1") {
@@ -438,7 +438,7 @@ function initPlayerIPC(): Player {
 async function initSession(): Promise<Electron.Session> {
   // Clear stale service worker and cache data while Widevine initialises.
   // Both operations are independent, and navigation has not started.
-  const ses = session.fromPartition("persist:sidra");
+  const ses = session.fromPartition("persist:amusic");
   await Promise.all([
     components.whenReady(),
     ses.clearData({
@@ -512,7 +512,7 @@ function createMainWindow(ses: Electron.Session): {
   winReady: Promise<void>;
 } {
   const win = new BrowserWindow({
-    name: "sidra-main",
+    name: "amusic-main",
     title: app.getName(),
     width: MAIN_WINDOW_WIDTH_PX,
     height: MAIN_WINDOW_HEIGHT_PX,
@@ -521,7 +521,7 @@ function createMainWindow(ses: Electron.Session): {
     autoHideMenuBar: true,
     backgroundColor: "#000000",
     webPreferences: {
-      partition: "persist:sidra",
+      partition: "persist:amusic",
       preload: path.join(__dirname, "preload.js"),
       nodeIntegration: false,
       contextIsolation: true,
@@ -586,7 +586,7 @@ function setupSplashTransition(
 }
 
 function setupSessionHeaders(ses: Electron.Session): void {
-  // Set UA on the persist:sidra session used by the window
+  // Set UA on the persist:amusic session used by the window
   ses.setUserAgent(UA);
 
   // Strip Electron and app name tokens from outgoing request headers
@@ -1003,8 +1003,8 @@ if (gotLock) {
       mainLog.error("startup failed:", err);
       const detail = errorMessage(err);
       dialog.showErrorBox(
-        "Sidra failed to start",
-        `Sidra could not finish starting.\n\n${detail}\n\nSee the Sidra log for details, then start Sidra again.`,
+        "AMusic failed to start",
+        `AMusic could not finish starting.\n\n${detail}\n\nSee the AMusic log for details, then start AMusic again.`,
       );
       app.quit();
     });
